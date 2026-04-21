@@ -1,0 +1,44 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+
+# --- Pip ---
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Unit test / coverage ---
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+
+# --- Jupyter Notebook ---
+.ipynb_checkpoints/
+
+# --- VS Code ---
+.vscode/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Environment variables ---
+.env
+
+# --- Logs ---
+*.log
+
+# --- Build / dist ---
+build/
+dist/
+*.egg-info/
