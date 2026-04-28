@@ -32,10 +32,10 @@ print("\nTEST:")
 for item in X_test:
     print(item)
 
-# --- 3. Pipeline ---
+# --- 3. Pipeline - цепочка шагов обработки данных ---
 pipeline = Pipeline([
     ("vectorizer", TfidfVectorizer(ngram_range=(1, 2))),
-    ("model", LogisticRegression())
+    ("model", LogisticRegression()) 
 ])
 
 # --- 4. Обучение ---
