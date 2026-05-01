@@ -5,9 +5,10 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
+from sklearn.metrics import classification_report, confusion_matrix
 
 from dataset import data
+from preprocessing import preprocess_texts
 
 # --- 1. Разделяем dataset ---
 # JS: data.map(([text]) => text)
@@ -24,30 +25,27 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42  # фиксируем случайность
 )
 
-print("TRAIN:")
-for item in X_train:
-    print(item)
+# --- 3. Oчистка текста ---
+X_train = preprocess_texts(X_train)
+X_test = preprocess_texts(X_test)
 
-print("\nTEST:")
-for item in X_test:
-    print(item)
-
-# --- 3. Pipeline - цепочка шагов обработки данных ---
+# --- 4. Pipeline - цепочка шагов обработки данных ---
 pipeline = Pipeline([
     ("vectorizer", TfidfVectorizer(ngram_range=(1, 2))),
     ("model", LogisticRegression()) 
 ])
 
-# --- 4. Обучение ---
+# --- 5. Обучение ---
 pipeline.fit(X_train, y_train)
 
-# --- 5. Предсказания ---
+# --- 6. Предсказания ---
 predictions = pipeline.predict(X_test)
 
-# --- 6. Оценка ---
-print(classification_report(y_test, predictions))
+# --- 7. Оценка ---
+print(classification_report(y_test, predictions, zero_division=0))
+print(confusion_matrix(y_test, predictions))
 
-# --- 7. Сохранение ---
+# --- 8. Сохранение ---
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model.pkl"
 
